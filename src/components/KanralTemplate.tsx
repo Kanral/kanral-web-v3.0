@@ -548,11 +548,15 @@ const AA_CSS = `
 @container (min-width:860px){.aa-links{display:flex}.aa-menu-btn{display:none}.aa-mobile{display:none}.aa-nav-end{margin-left:0}.aa-issue{display:inline-block}.aa-nav-end .aa-swatches{display:inline-flex}}
 
 /* buttons */
-.aa-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:999px;font-family:var(--aa-display);font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.aa-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:999px;font-family:var(--aa-display);font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;z-index:1;transition:background-color .2s,color .3s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.aa-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;clip-path:circle(0% at 50% 50%);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+.aa-btn:hover::before{clip-path:circle(150% at 50% 50%)}
 .aa-btn-solid{background:var(--aa-blue);color:var(--aa-paper);box-shadow:0 10px 24px -14px var(--aa-blue)}
-.aa-btn-solid:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px var(--aa-blue)}
+.aa-btn-solid::before{background:var(--aa-ink)}
+.aa-btn-solid:hover{transform:translateY(-3px);color:var(--aa-paper);box-shadow:0 18px 36px -12px var(--aa-blue)}
 .aa-btn-line{color:var(--aa-blue);box-shadow:inset 0 0 0 2px var(--aa-blue)}
-.aa-btn-line:hover{background:var(--aa-blue);color:var(--aa-paper)}
+.aa-btn-line::before{background:var(--aa-blue)}
+.aa-btn-line:hover{transform:translateY(-3px);color:var(--aa-paper);box-shadow:0 18px 36px -12px var(--aa-blue)}
 .aa-btn-ink{background:var(--aa-ink);color:var(--aa-paper)}
 .aa-btn-ink:hover{transform:translateY(-2px)}
 .aa-btn:active{transform:scale(.97)}
@@ -566,12 +570,12 @@ const AA_CSS = `
 .aa-bub canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 
 /* hero */
-.aa-hero{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--aa-h,100svh) - 74px);padding:clamp(14px,2.4cqi,30px) 0 clamp(24px,4cqi,48px);scroll-margin-top:62px;overflow:hidden}
+.aa-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(var(--aa-h,100svh) - 74px);padding:clamp(8px,1.2cqi,16px) 0 0;scroll-margin-top:62px;overflow:hidden}
 .aa-orbits{position:absolute;inset:0;pointer-events:none;color:var(--aa-line-strong)}
 .aa-orbits svg{position:absolute}
 .aa-orbit-spin{transform-box:view-box;transform-origin:50% 50%;animation:aa-spin 60s linear infinite}
 .aa-orbit-spin-r{animation-duration:90s;animation-direction:reverse}
-.aa-wm{position:relative;height:clamp(200px,40cqi,520px);margin:0 calc(-1 * clamp(4px,1cqi,14px));cursor:crosshair;touch-action:pan-y}
+.aa-wm{position:relative;height:clamp(145px,21cqi,270px);margin:0 calc(-1 * clamp(4px,1cqi,14px));cursor:crosshair;touch-action:pan-y}
 .aa-hero-mark{position:absolute;right:clamp(16px,4cqi,56px);top:clamp(4px,1.4cqi,20px);display:flex;flex-direction:column;align-items:flex-end;gap:clamp(6px,1cqi,12px);pointer-events:none;z-index:2}
 .aa-hero-mark .aa-logo{pointer-events:auto;color:var(--aa-ink);width:clamp(64px,13cqi,170px);height:auto}
 .aa-hero-title{font-size:clamp(22px,4.6cqi,60px);color:var(--aa-ink);text-align:left}
@@ -586,6 +590,24 @@ const AA_CSS = `
 .aa-hint b{color:var(--aa-blue);font-weight:700}
 .aa-pop-dot{width:7px;height:7px;border-radius:99px;background:var(--aa-blue);animation:aa-blink 1.6s ease-in-out infinite}
 @container (min-width:760px){.aa-hero-row{grid-template-columns:auto 1fr;column-gap:clamp(24px,5cqi,80px)}.aa-hero-copy{justify-self:end}}
+
+/* device showcase */
+.aa-showcase{position:relative;max-width:1200px;margin:clamp(32px,4.5cqi,60px) auto 0;padding-top:20px;padding-bottom:clamp(56px,6.5cqi,88px);z-index:3}
+.aa-sc-stage{position:relative;height:clamp(380px,38cqi,490px);display:flex;align-items:flex-end;justify-content:center}
+.aa-sc-halo{position:absolute;bottom:-180px;left:50%;transform:translateX(-50%);width:clamp(580px,60cqi,780px);height:clamp(580px,60cqi,780px);border-radius:999px;background:color-mix(in srgb,var(--aa-blue) 8%,transparent);border:1.5px solid var(--aa-line-strong);z-index:1;pointer-events:none}
+.aa-sc-wolf-wrap{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.aa-sc-wolf{position:relative;z-index:2;width:clamp(220px,22cqi,295px);height:auto;filter:drop-shadow(0 20px 38px rgba(0,0,0,0.28));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.aa-sc-stage:hover .aa-sc-wolf{transform:translateY(-6px) scale(1.03)}
+.aa-sc-pill{position:absolute;z-index:6;padding:8px 16px;border-radius:999px;background:var(--aa-paper);color:var(--aa-ink);border:1.5px solid var(--aa-line-strong);font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 26px rgba(0,0,0,0.16);white-space:nowrap}
+.aa-sc-left{position:absolute;left:3%;bottom:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.aa-sc-imac{position:relative;display:none;flex-direction:column;align-items:center;transform:rotate(-2deg);margin-bottom:-24px;margin-left:34px;z-index:1}
+.aa-sc-imac-screen{width:clamp(270px,27cqi,350px);aspect-ratio:16/10;border-radius:14px;background:var(--aa-card);border:2px solid var(--aa-line-strong);box-shadow:0 22px 48px rgba(0,0,0,0.22);overflow:hidden;display:flex;flex-direction:column}
+.aa-sc-imac-stand{width:54px;height:26px;background:var(--aa-line-strong);clip-path:polygon(15% 0%,85% 0%,100% 100%,0% 100%)}
+.aa-sc-imac-base{width:110px;height:6px;border-radius:99px;background:var(--aa-line-strong)}
+.aa-sc-tablet{position:relative;z-index:3;width:clamp(285px,29cqi,370px);aspect-ratio:16/10.5;border-radius:20px;background:var(--aa-paper);border:3px solid var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.24);overflow:hidden;transform:rotate(-2.2deg);display:flex;flex-direction:row}
+.aa-sc-phone{position:absolute;right:10%;bottom:16px;z-index:4;width:clamp(176px,16.5cqi,215px);aspect-ratio:9/18;border-radius:30px;background:var(--aa-paper);border:3px solid var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.26);overflow:hidden;transform:rotate(2.6deg);display:flex;flex-direction:column}
+@container (min-width:960px){.aa-sc-imac{display:flex}}
+@container (max-width:680px){.aa-sc-stage{height:auto;flex-direction:column;align-items:center;gap:18px;padding-bottom:16px}.aa-sc-left,.aa-sc-wolf-wrap,.aa-sc-phone{position:static;transform:none}.aa-sc-tablet{width:90%;transform:none}.aa-sc-phone{width:58%;transform:none}.aa-sc-wolf{width:190px}}
 
 /* asterisk */
 .aa-ast{display:inline-grid;place-items:center;color:var(--aa-blue);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -835,6 +857,117 @@ const LOGO = {
   slash: "M8 50H86",
   arrow: "M86 50H98",
   head: "M85 38L98 50L85 62",
+}
+
+function KanralDeviceShowcase({ wolfSrc, colors }: { wolfSrc: string; colors: string[] }) {
+  const c1 = colors[1] || "var(--aa-blue)"
+  const c2 = colors[5] || "#12d0ff"
+  const c3 = colors[7] || "#41ef96"
+  return (
+    <div className="aa-showcase" aria-hidden="true">
+      <div className="aa-sc-stage">
+        <div className="aa-sc-halo" />
+
+        {/* Izquierda: Monitor iMac arriba + Tablet horizontal abajo */}
+        <div className="aa-sc-left">
+          <div className="aa-sc-imac">
+            <div className="aa-sc-imac-screen">
+              <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 12px", borderBottom: "1px solid var(--aa-line)", background: "var(--aa-paper)" }}>
+                <span style={{ width: 7, height: 7, borderRadius: 99, background: "#ff5f56" }} />
+                <span style={{ width: 7, height: 7, borderRadius: 99, background: "#ffbd2e" }} />
+                <span style={{ width: 7, height: 7, borderRadius: 99, background: "#27c93f" }} />
+                <span style={{ marginLeft: 8, fontSize: 10, color: "var(--aa-muted)", fontFamily: "var(--aa-mono)" }}>app.kanral.com/erp</span>
+              </div>
+              <div style={{ padding: 12, display: "grid", gap: 8, flex: 1 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: "var(--aa-ink)" }}>Panel Operativo IA</span>
+                  <span style={{ fontSize: 9.5, fontWeight: 700, padding: "2px 8px", borderRadius: 99, background: "color-mix(in srgb, var(--aa-blue) 18%, transparent)", color: "var(--aa-blue)" }}>LIVE · 99.9%</span>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                  <div style={{ padding: 8, borderRadius: 10, background: "var(--aa-paper)", border: "1px solid var(--aa-line)" }}>
+                    <div style={{ fontSize: 9, color: "var(--aa-muted)" }}>Procesos IA</div>
+                    <div style={{ fontSize: 15, fontWeight: 800, color: "var(--aa-blue)" }}>+340%</div>
+                  </div>
+                  <div style={{ padding: 8, borderRadius: 10, background: "var(--aa-paper)", border: "1px solid var(--aa-line)" }}>
+                    <div style={{ fontSize: 9, color: "var(--aa-muted)" }}>Latencia API</div>
+                    <div style={{ fontSize: 15, fontWeight: 800, color: "var(--aa-ink)" }}>18 ms</div>
+                  </div>
+                </div>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: 5, flex: 1, minHeight: 42, padding: "6px 8px", borderRadius: 10, background: "var(--aa-paper)", border: "1px solid var(--aa-line)" }}>
+                  {[38, 62, 50, 84, 70, 96, 88].map((h, i) => (
+                    <span key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 4, background: i === 5 ? c2 : i % 2 === 0 ? "var(--aa-blue)" : c3 }} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="aa-sc-imac-stand" />
+            <div className="aa-sc-imac-base" />
+          </div>
+
+          <div className="aa-sc-tablet">
+            <div style={{ width: 14, display: "flex", alignItems: "center", justifyContent: "center", borderRight: "1px solid var(--aa-line)", background: "var(--aa-card)" }}>
+              <span style={{ width: 5, height: 5, borderRadius: 99, background: "var(--aa-muted)", opacity: 0.6 }} />
+            </div>
+            <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, textAlign: "left" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: ".08em", color: "var(--aa-blue)" }}>SOFTWARE STUDIO</span>
+                <span style={{ fontSize: 9.5, fontFamily: "var(--aa-mono)", color: "var(--aa-muted)" }}>kanral.com</span>
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, color: "var(--aa-ink)" }}>
+                Arquitectura web, sistemas e IA a medida.
+              </div>
+              <div style={{ display: "flex", gap: 6 }}>
+                <span style={{ padding: "4px 10px", borderRadius: 99, background: "var(--aa-blue)", color: "var(--aa-paper)", fontSize: 9.5, fontWeight: 700 }}>Web &amp; SaaS</span>
+                <span style={{ padding: "4px 10px", borderRadius: 99, background: "var(--aa-card)", border: "1px solid var(--aa-line-strong)", color: "var(--aa-ink)", fontSize: 9.5, fontWeight: 700 }}>Agentes IA</span>
+              </div>
+              <div style={{ height: 42, borderRadius: 10, background: `linear-gradient(120deg, ${c1}, ${c2})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 12px", color: "#fff" }}>
+                <span style={{ fontSize: 11, fontWeight: 800 }}>Deploy en producción</span>
+                <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 99, background: "rgba(255,255,255,0.22)" }}>v2.4 · OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Centro: Mascota Lobo KANRAL grande y ordenada */}
+        <div className="aa-sc-wolf-wrap">
+          <span className="aa-sc-pill" style={{ top: -10, right: -22, transform: "rotate(5deg)" }}>
+            Ingeniería &amp; IA
+          </span>
+          <img className="aa-sc-wolf" src={wolfSrc} alt="Mascota lobo KANRAL" />
+          <span className="aa-sc-pill" style={{ bottom: 18, display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <i style={{ width: 8, height: 8, borderRadius: 99, background: c3, display: "inline-block" }} />
+            kanral.com · en producción
+          </span>
+        </div>
+
+        {/* Derecha: Smartphone vertical 9:18 real */}
+        <div className="aa-sc-phone">
+          <div style={{ display: "flex", justifyContent: "center", paddingTop: 10, paddingBottom: 8 }}>
+            <span style={{ width: 52, height: 6, borderRadius: 99, background: "var(--aa-ink)", opacity: 0.85 }} />
+          </div>
+          <div style={{ padding: "10px 14px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, textAlign: "left" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: 12, fontWeight: 800, color: "var(--aa-ink)" }}>KANRAL AI</span>
+              <span style={{ width: 8, height: 8, borderRadius: 99, background: c3 }} />
+            </div>
+            <div style={{ padding: "10px 11px", borderRadius: 12, background: "var(--aa-card)", border: "1px solid var(--aa-line)", fontSize: 10.5, lineHeight: 1.4, color: "var(--aa-soft)" }}>
+              Flujo de ventas automatizado con 99.4% de precisión.
+            </div>
+            <div style={{ padding: "11px 12px", borderRadius: 12, background: "var(--aa-blue)", color: "var(--aa-paper)", fontSize: 11, fontWeight: 700 }}>
+              +142 leads calificados hoy
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <div style={{ padding: "9px 8px", borderRadius: 10, background: "var(--aa-card)", fontSize: 10, fontWeight: 700, color: "var(--aa-ink)", textAlign: "center" }}>CRM Sync</div>
+              <div style={{ padding: "9px 8px", borderRadius: 10, background: "var(--aa-card)", fontSize: 10, fontWeight: 700, color: "var(--aa-ink)", textAlign: "center" }}>WhatsApp</div>
+            </div>
+            <div style={{ padding: "10px 12px", borderRadius: 99, background: "var(--aa-ink)", color: "var(--aa-paper)", fontSize: 10.5, fontWeight: 700, textAlign: "center" }}>
+              Abrir asistente &rarr;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function KanralWolf({ size = 140, colors }: { size?: number; colors: string[] }) {
@@ -1702,6 +1835,7 @@ export default function AstroAssociationTemplate({
 
   /* reveals */
   const [missionRef, missionIn] = useInView(0.15)
+  const [statsRef, statsIn] = useInView(0.45)
   const [projRef, projIn] = useInView(0.1)
   const [nightsRef, nightsIn] = useInView(0.12)
   const [joinRef, joinIn] = useInView(0.12)
@@ -1817,7 +1951,7 @@ export default function AstroAssociationTemplate({
           </div>
 
           <h1 className="aa-sr">{lines(H.title).join(" ")}</h1>
-          <div className="aa-wm" style={{ marginTop: 26 }}>
+          <div className="aa-wm" style={{ marginTop: "clamp(16px, 2.4cqi, 28px)" }}>
             <div
               style={{
                 position: "relative",
@@ -1836,16 +1970,15 @@ export default function AstroAssociationTemplate({
               <Bubbles seed={seed} colors={colors} density={2} scale={0.4} reduced={reduced} onPop={handlePop} />
             </div>
             <div className="aa-hero-mark">
-              <KanralWolf size={135} colors={colors} />
               <LogoMark size={150} follow reduced={reduced} dark={theme === "dark"} title={brand + " logo"} />
             </div>
           </div>
 
-          <div className="aa-in">
+          <div className="aa-in" style={{ textAlign: "center" }}>
             <div
               style={{
-                marginTop: "clamp(12px, 2.5cqi, 28px)",
-                marginBottom: "clamp(16px, 3cqi, 32px)",
+                marginTop: "clamp(10px, 1.5cqi, 18px)",
+                marginBottom: "clamp(18px, 2.4cqi, 28px)",
                 position: "relative",
                 zIndex: 3,
               }}
@@ -1854,11 +1987,12 @@ export default function AstroAssociationTemplate({
                 style={{
                   fontFamily: "var(--aa-display)",
                   fontWeight: 800,
-                  fontSize: "clamp(2.6rem, 6.2cqi, 5.4rem)",
+                  fontSize: "clamp(2.8rem, 6.2cqi, 5.4rem)",
                   lineHeight: 1.02,
                   letterSpacing: "-0.03em",
                   margin: 0,
                   color: "var(--aa-ink)",
+                  textAlign: "center",
                 }}
               >
                 <span style={{ display: "block" }}>Tú lo imaginas,</span>
@@ -1868,8 +2002,8 @@ export default function AstroAssociationTemplate({
                     display: "block",
                     width: "104vw",
                     marginLeft: "calc(50% - 52vw)",
-                    marginTop: 12,
-                    padding: "12px 24px 16px",
+                    marginTop: 8,
+                    padding: "8px 24px 12px",
                     borderRadius: 0,
                     background: "var(--aa-blue)",
                     color: "#ffffff",
@@ -1884,16 +2018,16 @@ export default function AstroAssociationTemplate({
                     style={{
                       position: "absolute",
                       inset: 0,
-                      pointerEvents: "none",
                       opacity: 0.9,
                     }}
                   >
-                    <Bubbles seed={seed + 7} colors={colors} density={2.6} scale={0.28} reduced={reduced} />
+                    <Bubbles seed={seed + 7} colors={colors} density={2.6} scale={0.28} reduced={reduced} onPop={handlePop} />
                   </span>
                   <span
                     style={{
                       position: "relative",
                       zIndex: 1,
+                      pointerEvents: "none",
                       textShadow: "0 2px 14px rgba(10, 25, 143, 0.65)",
                     }}
                   >
@@ -1902,33 +2036,66 @@ export default function AstroAssociationTemplate({
                 </span>
               </h1>
             </div>
-            <div className="aa-hero-row">
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <span className="aa-issue-big">{H.issue}</span>
-                {!wide && <Title text={H.title} className="aa-hero-title" />}
-                {H.hint && (
-                  <span className="aa-hint aa-mono" aria-live="polite">
-                    <i className="aa-pop-dot" />
-                    {H.hint}
-                    {pops > 0 && <b>{pops} popped</b>}
-                  </span>
-                )}
-              </div>
-              <div className="aa-hero-copy">
-                <Asterisk size={20} style={{ alignSelf: "flex-start" }} />
-                <p>{H.blurb}</p>
-                <div className="aa-ctas">
-                  <button type="button" className="aa-btn aa-btn-solid" onClick={navCtaClick}>
-                    {H.primaryCta}
-                    <Arrow />
-                  </button>
-                  <button type="button" className="aa-btn aa-btn-line" onClick={() => scrollTo("nights")}>
-                    {H.secondaryCta}
-                  </button>
-                </div>
-                <div className="aa-credit">{H.credit}</div>
+
+            <div
+              style={{
+                position: "relative",
+                zIndex: 3,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 24,
+                maxWidth: 700,
+                margin: "0 auto",
+              }}
+            >
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(15.5px, 1.5cqi, 18.5px)",
+                  lineHeight: 1.65,
+                  color: "var(--aa-soft)",
+                }}
+              >
+                {H.blurb}
+              </p>
+
+              <div className="aa-ctas" style={{ justifyContent: "center", gap: 16 }}>
+                <button
+                  type="button"
+                  className="aa-btn aa-btn-solid"
+                  onClick={navCtaClick}
+                  style={{
+                    padding: "17px 34px",
+                    fontSize: 16,
+                    fontWeight: 800,
+                    boxShadow: "0 12px 30px color-mix(in srgb, var(--aa-blue) 50%, transparent)",
+                  }}
+                >
+                  {H.primaryCta}
+                  <Arrow />
+                </button>
+                <button
+                  type="button"
+                  className="aa-btn aa-btn-line"
+                  onClick={() => scrollTo("nights")}
+                  style={{
+                    padding: "17px 30px",
+                    fontSize: 16,
+                    fontWeight: 700,
+                    borderColor: "var(--aa-line-strong)",
+                    color: "var(--aa-ink)",
+                  }}
+                >
+                  {H.secondaryCta}
+                </button>
               </div>
             </div>
+
+            <KanralDeviceShowcase
+              wolfSrc={`/brand/wolf-${(["cobalt", "aurora", "nebula", "solar"].includes((pal.name || "").toLowerCase()) ? (pal.name || "").toLowerCase() : "cobalt")}.png`}
+              colors={colors}
+            />
           </div>
         </section>
 
@@ -1958,11 +2125,11 @@ export default function AstroAssociationTemplate({
                 <h2 className="aa-h2">{M.title}</h2>
                 <p className="aa-lede">{M.body}</p>
               </div>
-              <dl className="aa-stats">
+              <dl className="aa-stats" ref={statsRef as React.Ref<HTMLDListElement>}>
                 {M.stats.map((s, i) => (
                   <div className="aa-stat" key={i}>
                     <dt>
-                      <StatValue value={s.value} run={missionIn} reduced={reduced} />
+                      <StatValue value={s.value} run={statsIn} reduced={reduced} />
                     </dt>
                     <dd className="aa-mono" style={{ color: "var(--aa-muted)" }}>
                       {s.label}
