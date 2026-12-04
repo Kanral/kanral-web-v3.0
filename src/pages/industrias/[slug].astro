@@ -1,0 +1,42 @@
+---
+import KanralTemplate from '../../components/KanralTemplate';
+import IndustryPageApp from '../../components/IndustryPageApp';
+import { INDUSTRIES } from '../../data/industries';
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((ind) => ({
+    params: { slug: ind.slug },
+    props: { industry: ind },
+  }));
+}
+
+const { industry } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>IA para {industry.name} — Kanral Studio</title>
+  </head>
+  <body style="margin: 0;">
+    <KanralTemplate
+      client:load
+      brand="KANRAL."
+      defaultTheme="dark"
+      palette="cobalt"
+      paletteSwitcher={true}
+      nav={[
+        { label: 'Nosotros', target: '/#nosotros' },
+        { label: 'Servicios', target: '/#projects' },
+        { label: 'Herramientas', target: '/herramientas' },
+        { label: 'Equipo', target: '/#equipo' },
+      ]}
+      navCta="Hablemos"
+    >
+      <IndustryPageApp client:load industry={industry} />
+    </KanralTemplate>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+import KanralTemplate from '../../components/KanralTemplate';
+import AllToolsApp from '../../components/AllToolsApp';
+
+export function getStaticPaths() {
+  const slugs = [
+    'auditoria-geo',
+    'diagnostico-madurez',
+    'calculadora-roi',
+    'recomendador',
+    'priorizador',
+    'cotizador-agentes',
+    'cotizador-capacitacion',
+    'calculadora-tiempo',
+    'que-herramienta',
+    'detector-ia',
+  ] as const;
+
+  return slugs.map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Herramienta: {slug} — Kanral Studio</title>
+  </head>
+  <body style="margin: 0;">
+    <KanralTemplate
+      client:load
+      brand="KANRAL."
+      defaultTheme="dark"
+      palette="cobalt"
+      paletteSwitcher={true}
+      nav={[
+        { label: 'Nosotros', target: '/#nosotros' },
+        { label: 'Servicios', target: '/#projects' },
+        { label: 'Herramientas', target: '/herramientas' },
+        { label: 'Equipo', target: '/#equipo' },
+      ]}
+      navCta="Hablemos"
+    >
+      <AllToolsApp client:load initialTool={slug as any} />
+    </KanralTemplate>
+  </body>
+</html>

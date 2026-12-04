@@ -1,0 +1,127 @@
+---
+import KanralTemplate from '../components/KanralTemplate';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kanral — Ideas que merecen ir más allá.</title>
+    <meta
+      name="description"
+      content="Desarrollamos experiencias digitales, software a medida y soluciones inteligentes que transforman ideas y resuelven desafíos reales."
+    />
+  </head>
+  <body style="margin: 0;">
+    <KanralTemplate
+      client:load
+      brand="KANRAL."
+      defaultTheme="dark"
+      palette="cobalt"
+      paletteSwitcher={true}
+      nav={[
+        { label: 'Nosotros', target: 'mission' },
+        { label: 'Servicios', target: 'projects' },
+        { label: 'Herramientas', target: 'herramientas' },
+        { label: 'Industrias', target: 'industrias' },
+        { label: 'Equipo', target: 'join' },
+      ]}
+      navCta="Hablemos"
+      hero={{
+        wordmark: 'Kanral',
+        issue: '#01',
+        title: 'Lo que imaginas,\nfuncionando.',
+        blurb:
+          'Desarrollamos experiencias digitales, software a medida y soluciones inteligentes que transforman ideas y resuelven desafíos reales.',
+        credit: 'KANRAL STUDIO · INGENIERÍA, DISEÑO E INTELIGENCIA ARTIFICIAL',
+        primaryCta: 'Iniciar proyecto',
+        secondaryCta: 'Herramientas gratis',
+        hint: 'Haz clic en las burbujas. Explotan.',
+      }}
+      mission={{
+        bandTitle: 'IDEAS QUE\nMERECEN IR\nMÁS ALLÁ',
+        kicker: 'Nuestra manera de pensar',
+        meta: ['INGENIERÍA', 'DISEÑO', 'CRITERIO'],
+        title: 'La tecnología es el medio. Lo que hacemos posible es lo que importa.',
+        body: 'Creemos que una buena solución comienza entendiendo lo que realmente necesita una persona o un negocio. No se trata de incorporar tecnología porque está de moda: diseñamos y construimos con intención.',
+        stats: [
+          { value: '25+', label: 'Proyectos entregados' },
+          { value: '98%', label: 'Satisfacción de clientes' },
+          { value: '4x', label: 'Velocidad de entrega' },
+          { value: '100%', label: 'Código a medida' },
+        ],
+      }}
+      projectsCopy={{
+        title: 'KANRAL\nSERVICIOS',
+        issue: '04',
+        ribbonText: 'kanral.com',
+        heading: 'Servicios, numerados como ediciones.',
+        body: 'Cada solución está diseñada para resolver un problema real de negocio: desde presencia web de alto impacto hasta automatización con IA.',
+      }}
+      projects={[
+        {
+          code: '01',
+          title: 'Experiencias Web',
+          summary: 'Sitios web, plataformas comerciales y experiencias digitales que comunican mejor tu marca y convierten visitas en oportunidades.',
+          detail: 'Landing pages, sitios corporativos, e-commerce y SEO & GEO técnico optimizado para buscadores e IA.',
+          status: 'open',
+          progress: 0.92,
+          goal: 'LANDING · CORPORATIVO · E-COMMERCE · GEO',
+          cta: 'Explorar servicio',
+        },
+        {
+          code: '02',
+          title: 'Digitalización de Negocios',
+          summary: 'Transformamos procesos manuales y dispersos en herramientas digitales que centralizan información y simplifican tareas.',
+          detail: 'Control de inventario y ventas, caja, CRM de clientes y reportes en tiempo real.',
+          status: 'ongoing',
+          progress: 0.85,
+          goal: 'INVENTARIO · CAJA · CRM · REPORTES',
+          cta: 'Digitalizar negocio',
+        },
+        {
+          code: '03',
+          title: 'Software a Medida',
+          summary: 'Sistemas, aplicaciones y plataformas adaptados a la lógica de tu negocio, tus usuarios y tus objetivos.',
+          detail: 'Apps web y móviles, backend y APIs escalables, integraciones y sistemas internos.',
+          status: 'open',
+          progress: 0.96,
+          goal: 'APPS WEB/MÓVIL · APIS · INTEGRACIONES',
+          cta: 'Construir solución',
+        },
+        {
+          code: '04',
+          title: 'Automatización e IA',
+          summary: 'Conectamos herramientas, automatizamos tareas e incorporamos inteligencia artificial donde realmente aporta valor.',
+          detail: 'Workflows automatizados, asistentes inteligentes, clasificación documental y búsqueda semántica.',
+          status: 'ongoing',
+          progress: 0.88,
+          goal: 'WORKFLOWS · AGENTES IA · BÚSQUEDA',
+          cta: 'Explorar IA',
+        },
+      ]}
+      footer={{
+        bandTitle: 'KANRAL\nSTUDIO',
+        tagline: 'IDEAS QUE MERECEN IR MÁS ALLÁ. TECNOLOGÍA QUE LAS HACE POSIBLES.',
+        credit: 'KANRAL STUDIO · DISEÑADO Y CONSTRUIDO A MEDIDA',
+        links: [
+          { label: 'Servicios', href: '#projects' },
+          { label: 'Herramientas', href: '#nights' },
+          { label: 'Equipo', href: '#join' },
+          { label: 'hola@kanral.com', href: 'mailto:hola@kanral.com' },
+        ],
+      }}
+    />
+    <script>
+      import Lenis from 'lenis';
+      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    </script>
+  </body>
+</html>
