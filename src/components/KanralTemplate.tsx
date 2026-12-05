@@ -592,22 +592,23 @@ const AA_CSS = `
 @container (min-width:760px){.aa-hero-row{grid-template-columns:auto 1fr;column-gap:clamp(24px,5cqi,80px)}.aa-hero-copy{justify-self:end}}
 
 /* device showcase */
-.aa-showcase{position:relative;max-width:1200px;margin:clamp(32px,4.5cqi,60px) auto 0;padding-top:20px;padding-bottom:clamp(56px,6.5cqi,88px);z-index:3}
-.aa-sc-stage{position:relative;height:clamp(380px,38cqi,490px);display:flex;align-items:flex-end;justify-content:center}
-.aa-sc-halo{position:absolute;bottom:-180px;left:50%;transform:translateX(-50%);width:clamp(580px,60cqi,780px);height:clamp(580px,60cqi,780px);border-radius:999px;background:color-mix(in srgb,var(--aa-blue) 8%,transparent);border:1.5px solid var(--aa-line-strong);z-index:1;pointer-events:none}
-.aa-sc-wolf-wrap{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.aa-sc-wolf{position:relative;z-index:2;width:clamp(220px,22cqi,295px);height:auto;filter:drop-shadow(0 20px 38px rgba(0,0,0,0.28));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.aa-showcase{position:relative;max-width:1240px;margin:clamp(32px,4.5cqi,60px) auto 0;padding-top:20px;padding-bottom:clamp(54px,6cqi,86px);z-index:3}
+.aa-sc-stage{position:relative;height:clamp(430px,42cqi,560px);display:flex;align-items:center;justify-content:center}
+.aa-sc-halo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(420px,42cqi,550px);height:clamp(420px,42cqi,550px);border-radius:999px;background:color-mix(in srgb,var(--aa-blue) 8%,transparent);border:1.5px solid var(--aa-line-strong);z-index:1;pointer-events:none}
+.aa-sc-wolf-wrap{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.aa-sc-wolf{position:relative;z-index:2;width:clamp(225px,23cqi,305px);height:auto;filter:drop-shadow(0 20px 38px rgba(0,0,0,0.28));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .aa-sc-stage:hover .aa-sc-wolf{transform:translateY(-6px) scale(1.03)}
 .aa-sc-pill{position:absolute;z-index:6;padding:8px 16px;border-radius:999px;background:var(--aa-paper);color:var(--aa-ink);border:1.5px solid var(--aa-line-strong);font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 26px rgba(0,0,0,0.16);white-space:nowrap}
-.aa-sc-left{position:absolute;left:3%;bottom:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
-.aa-sc-imac{position:relative;display:none;flex-direction:column;align-items:center;transform:rotate(-2deg);margin-bottom:-24px;margin-left:34px;z-index:1}
-.aa-sc-imac-screen{width:clamp(270px,27cqi,350px);aspect-ratio:16/10;border-radius:14px;background:var(--aa-card);border:2px solid var(--aa-line-strong);box-shadow:0 22px 48px rgba(0,0,0,0.22);overflow:hidden;display:flex;flex-direction:column}
-.aa-sc-imac-stand{width:54px;height:26px;background:var(--aa-line-strong);clip-path:polygon(15% 0%,85% 0%,100% 100%,0% 100%)}
-.aa-sc-imac-base{width:110px;height:6px;border-radius:99px;background:var(--aa-line-strong)}
-.aa-sc-tablet{position:relative;z-index:3;width:clamp(285px,29cqi,370px);aspect-ratio:16/10.5;border-radius:20px;background:var(--aa-paper);border:3px solid var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.24);overflow:hidden;transform:rotate(-2.2deg);display:flex;flex-direction:row}
-.aa-sc-phone{position:absolute;right:10%;bottom:16px;z-index:4;width:clamp(176px,16.5cqi,215px);aspect-ratio:9/18;border-radius:30px;background:var(--aa-paper);border:3px solid var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.26);overflow:hidden;transform:rotate(2.6deg);display:flex;flex-direction:column}
+.aa-sc-left{position:absolute;left:2%;bottom:18px;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.aa-sc-imac{position:relative;display:none;flex-direction:column;align-items:center;transform:rotate(-2deg);margin-bottom:-18px;margin-left:42px;z-index:1}
+.aa-sc-imac-screen{width:clamp(290px,29cqi,380px);aspect-ratio:16/10;border-radius:14px;background:var(--aa-card);border:2px solid var(--aa-line-strong);box-shadow:0 22px 48px rgba(0,0,0,0.22);overflow:hidden;display:flex;flex-direction:column}
+.aa-sc-imac-stand{width:56px;height:26px;background:var(--aa-line-strong);clip-path:polygon(15% 0%,85% 0%,100% 100%,0% 100%)}
+.aa-sc-imac-base{width:116px;height:6px;border-radius:99px;background:var(--aa-line-strong)}
+.aa-sc-tablet{position:relative;z-index:3;width:clamp(310px,31cqi,400px);aspect-ratio:16/11;padding:10px;border-radius:22px;background:var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.28);transform:rotate(-2.2deg);display:flex}
+.aa-sc-tablet-screen{position:relative;width:100%;height:100%;border-radius:13px;background:var(--aa-paper);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-align:left}
+.aa-sc-phone{position:absolute;right:7%;bottom:24px;z-index:4;width:clamp(190px,18cqi,235px);aspect-ratio:9/18;border-radius:32px;background:var(--aa-paper);border:5px solid var(--aa-ink);box-shadow:0 26px 56px rgba(0,0,0,0.28);overflow:hidden;transform:rotate(2.6deg);display:flex;flex-direction:column}
 @container (min-width:960px){.aa-sc-imac{display:flex}}
-@container (max-width:680px){.aa-sc-stage{height:auto;flex-direction:column;align-items:center;gap:18px;padding-bottom:16px}.aa-sc-left,.aa-sc-wolf-wrap,.aa-sc-phone{position:static;transform:none}.aa-sc-tablet{width:90%;transform:none}.aa-sc-phone{width:58%;transform:none}.aa-sc-wolf{width:190px}}
+@container (max-width:680px){.aa-sc-stage{height:auto;flex-direction:column;align-items:center;gap:18px;padding-bottom:16px}.aa-sc-left,.aa-sc-wolf-wrap,.aa-sc-phone{position:static;transform:none}.aa-sc-tablet{width:92%;transform:none}.aa-sc-phone{width:60%;transform:none}.aa-sc-wolf{width:190px}}
 
 /* asterisk */
 .aa-ast{display:inline-grid;place-items:center;color:var(--aa-blue);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -905,24 +906,22 @@ function KanralDeviceShowcase({ wolfSrc, colors }: { wolfSrc: string; colors: st
           </div>
 
           <div className="aa-sc-tablet">
-            <div style={{ width: 14, display: "flex", alignItems: "center", justifyContent: "center", borderRight: "1px solid var(--aa-line)", background: "var(--aa-card)" }}>
-              <span style={{ width: 5, height: 5, borderRadius: 99, background: "var(--aa-muted)", opacity: 0.6 }} />
-            </div>
-            <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, textAlign: "left" }}>
+            <span style={{ position: "absolute", left: 4, top: "50%", transform: "translateY(-50%)", width: 4, height: 18, borderRadius: 99, background: "var(--aa-paper)", opacity: 0.4 }} />
+            <div className="aa-sc-tablet-screen">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: ".08em", color: "var(--aa-blue)" }}>SOFTWARE STUDIO</span>
-                <span style={{ fontSize: 9.5, fontFamily: "var(--aa-mono)", color: "var(--aa-muted)" }}>kanral.com</span>
+                <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".08em", color: "var(--aa-blue)" }}>SOFTWARE STUDIO</span>
+                <span style={{ fontSize: 10, fontFamily: "var(--aa-mono)", color: "var(--aa-muted)" }}>kanral.com</span>
               </div>
-              <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, color: "var(--aa-ink)" }}>
+              <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.15, color: "var(--aa-ink)" }}>
                 Arquitectura web, sistemas e IA a medida.
               </div>
               <div style={{ display: "flex", gap: 6 }}>
-                <span style={{ padding: "4px 10px", borderRadius: 99, background: "var(--aa-blue)", color: "var(--aa-paper)", fontSize: 9.5, fontWeight: 700 }}>Web &amp; SaaS</span>
-                <span style={{ padding: "4px 10px", borderRadius: 99, background: "var(--aa-card)", border: "1px solid var(--aa-line-strong)", color: "var(--aa-ink)", fontSize: 9.5, fontWeight: 700 }}>Agentes IA</span>
+                <span style={{ padding: "5px 11px", borderRadius: 99, background: "var(--aa-blue)", color: "var(--aa-paper)", fontSize: 10, fontWeight: 700 }}>Web &amp; SaaS</span>
+                <span style={{ padding: "5px 11px", borderRadius: 99, background: "var(--aa-card)", border: "1px solid var(--aa-line-strong)", color: "var(--aa-ink)", fontSize: 10, fontWeight: 700 }}>Agentes IA</span>
               </div>
-              <div style={{ height: 42, borderRadius: 10, background: `linear-gradient(120deg, ${c1}, ${c2})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 12px", color: "#fff" }}>
-                <span style={{ fontSize: 11, fontWeight: 800 }}>Deploy en producción</span>
-                <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 99, background: "rgba(255,255,255,0.22)" }}>v2.4 · OK</span>
+              <div style={{ height: 46, borderRadius: 11, background: `linear-gradient(120deg, ${c1}, ${c2})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 13px", color: "#fff" }}>
+                <span style={{ fontSize: 11.5, fontWeight: 800 }}>Deploy en producción</span>
+                <span style={{ fontSize: 10.5, fontWeight: 700, padding: "2px 9px", borderRadius: 99, background: "rgba(255,255,255,0.22)" }}>v2.4 · OK</span>
               </div>
             </div>
           </div>
@@ -934,9 +933,9 @@ function KanralDeviceShowcase({ wolfSrc, colors }: { wolfSrc: string; colors: st
             Ingeniería &amp; IA
           </span>
           <img className="aa-sc-wolf" src={wolfSrc} alt="Mascota lobo KANRAL" />
-          <span className="aa-sc-pill" style={{ bottom: 18, display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <span className="aa-sc-pill" style={{ bottom: -16, display: "inline-flex", alignItems: "center", gap: 6 }}>
             <i style={{ width: 8, height: 8, borderRadius: 99, background: c3, display: "inline-block" }} />
-            kanral.com · en producción
+            3 pasos · El 1ro es gratis
           </span>
         </div>
 
